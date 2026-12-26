@@ -127,8 +127,81 @@ Expected SHA-512 of the Kodachi 10.0.4 XFCE ISO:
 """)
 
 
+def register_cleanup_entry(entry):
+    """Append an entry to the loader's cleanup manifest so `delete plugins`
+    removes this artifact too."""
+    manifest = PLUGINS / '9vm-kodachi.bash.manifest'
+    try:
+        if manifest.is_symlink() or not manifest.is_file():
+            return
+        text = manifest.read_text()
+        if not text.startswith('terminal9-plugin-cleanup-v1\n') or entry + '\n' in text:
+            return
+        fd, tmp = tempfile.mkstemp(dir=manifest.parent, prefix='.9vm-kodachi-manifest.')
+        try:
+            with os.fdopen(fd, 'w') as out:
+                out.write(text if text.endswith('\n') else text + '\n')
+                out.write(entry + '\n')
+            os.chmod(tmp, 0o600)
+            os.replace(tmp, manifest)
+        except BaseException:
+            Path(tmp).unlink(missing_ok=True)
+            raise
+    except OSError:
+        pass
+
+
+def find_iso(folder):
+    """Search common locations for a Kodachi ISO; copy a verified one into
+    the workspace iso folder and register it in the cleanup manifest."""
+    home = Path.home()
+    seen = set()
+    for folder_dir in (home / 'Downloads', home / 'Desktop', home / 'Documents', home):
+        if not folder_dir.is_dir():
+            continue
+        try:
+            entries = sorted(folder_dir.iterdir())
+        except OSError:
+            continue
+        for candidate in entries:
+            if not candidate.is_file() or candidate.suffix.lower() != '.iso':
+                continue
+            if 'kodachi' not in candidate.name.lower():
+                continue
+            real = candidate.resolve()
+            if real in seen or folder in real.parents:
+                continue
+            seen.add(real)
+            print(f'[ISO] found {candidate} — verifying SHA-512 …')
+            with candidate.open('rb') as source:
+                digest = hashlib.file_digest(source, 'sha512').hexdigest()
+            if digest != ISO_SHA512:
+                print(f'[WARN] {candidate.name}: SHA-512 does not match the published '
+                      'Kodachi 10.0.4 checksum — skipping.')
+                continue
+            target = folder / candidate.name
+            tmp = folder / (candidate.name + '.partial')
+            print(f'[ISO] copying {candidate.name} into {folder}/ …')
+            try:
+                shutil.copyfile(candidate, tmp)
+                os.chmod(tmp, 0o600)
+                os.replace(tmp, target)
+            except OSError:
+                tmp.unlink(missing_ok=True)
+                raise RuntimeError(f'Could not copy {candidate} into {folder}.')
+            print(f'[OK] {candidate.name}: SHA-512 matches; copied into {folder}/')
+            if target.is_relative_to(home):
+                register_cleanup_entry(f'homefile {target.relative_to(home)}')
+            return target
+    return None
+
+
 def select_iso(folder):
     images = iso_images(folder)
+    if not images:
+        found = find_iso(folder)
+        if found:
+            images = [found]
     if not images:
         show_iso_instructions(folder)
         return None
