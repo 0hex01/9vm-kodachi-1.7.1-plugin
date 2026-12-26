@@ -1,4 +1,4 @@
-# 9vm-kodachi 1.3
+# 9vm-kodachi 1.4
 
 Terminal9 native ABI v1 plugin for Kodachi XFCE live media on amd64. Kodachi OS is created and maintained by Warith Al Maawali. [Official website](https://kodachi.cloud/) · [License](https://kodachi.cloud/docs/license.html)
 
@@ -6,11 +6,11 @@ Terminal9 native ABI v1 plugin for Kodachi XFCE live media on amd64. Kodachi OS 
 
 Install Terminal9 3.1 or later with Kodachi VM support on Kodachi or Debian 13 and restart Terminal9. Debian packages required for building and running include `build-essential`, `pkg-config`, `libgtk-3-dev`, `python3`, `sudo`, `7zip`, `fakeroot`, `e2fsprogs`, `qemu-utils`, `qemu-system-x86` and `qemu-system-gui`.
 
-Save [9vm-kodachi-1.3.tar.gz](https://raw.githubusercontent.com/0hex01/9vm-kodachi-1.3-plugin/main/9vm-kodachi-1.3.tar.gz) in Downloads. In a regular Terminal9 pane, extract and install the bundle.
+Save [9vm-kodachi-1.4.tar.gz](https://raw.githubusercontent.com/0hex01/9vm-kodachi-1.4-plugin/main/9vm-kodachi-1.4.tar.gz) in Downloads. In a regular Terminal9 pane, extract and install the bundle.
 
 ```bash
-tar -xzf "$HOME/Downloads/9vm-kodachi-1.3.tar.gz" -C "$HOME/Downloads" &&
-sudo -k && plugin "$HOME/Downloads/9vm-kodachi-1.3/9vm-kodachi.bash"
+tar -xzf "$HOME/Downloads/9vm-kodachi-1.4.tar.gz" -C "$HOME/Downloads" &&
+sudo -k && plugin "$HOME/Downloads/9vm-kodachi-1.4/9vm-kodachi.bash"
 ```
 
 Confirm replacement if prompted and authenticate with sudo. Both commands are available immediately and in new panes. To build from source, run `make` in the project directory before installation. `make install` also works outside Terminal9. Each launch requires fresh sudo authentication. QEMU runs as your desktop user.
