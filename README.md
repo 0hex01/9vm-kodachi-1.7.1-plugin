@@ -4,7 +4,7 @@ Terminal9 native ABI v1 plugin for Kodachi XFCE live media on amd64. Kodachi OS 
 
 ## Install
 
-Install Terminal9 3.1 with Kodachi VM support on Kodachi or Debian 13 and restart Terminal9. Debian packages required for building and running include `build-essential`, `pkg-config`, `libgtk-3-dev`, `python3`, `sudo`, `7zip`, `fakeroot`, `e2fsprogs`, `qemu-utils`, `qemu-system-x86` and `qemu-system-gui`.
+Install Terminal9 3.1 or later with Kodachi VM support on Kodachi or Debian 13 and restart Terminal9. Debian packages required for building and running include `build-essential`, `pkg-config`, `libgtk-3-dev`, `python3`, `sudo`, `7zip`, `fakeroot`, `e2fsprogs`, `qemu-utils`, `qemu-system-x86` and `qemu-system-gui`.
 
 Save [9vm-kodachi-1.3.tar.gz](https://raw.githubusercontent.com/0hex01/9vm-kodachi-1.3-plugin/main/9vm-kodachi-1.3.tar.gz) in Downloads. In a regular Terminal9 pane, extract and install the bundle.
 
