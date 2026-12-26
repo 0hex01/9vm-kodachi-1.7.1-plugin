@@ -90,7 +90,7 @@ terminal9_native_plugin_init_v1(const Terminal9NativeHostV1 *host)
 {
     static const Terminal9NativePluginV1 plugin = {
         TERMINAL9_NATIVE_PLUGIN_ABI_VERSION, sizeof(Terminal9NativePluginV1),
-        "9vm-kodachi", "Kodachi VM 1.2", agreement, NULL
+        "9vm-kodachi", "Kodachi VM 1.4", agreement, NULL
     };
     if (!host || host->abi_version != TERMINAL9_NATIVE_PLUGIN_ABI_VERSION)
         return NULL;
