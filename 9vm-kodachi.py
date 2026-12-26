@@ -1,4 +1,4 @@
-"""Terminal9 Kodachi live VM launcher, version 1.3."""
+"""Terminal9 Kodachi live VM launcher, version 1.4."""
 import fcntl
 import hashlib
 import os
@@ -66,7 +66,7 @@ def install():
         stage = Path(tmp)
         for name in files:
             shutil.copyfile(ROOT / name, stage / name)
-        (stage / manifest).write_text('terminal9-plugin-cleanup-v1\n# version 1.3\n' +
+        (stage / manifest).write_text('terminal9-plugin-cleanup-v1\n# version 1.4\n' +
                                       ''.join(f'file {name}\n' for name in files[:-1]) + 'data 9vm-kodachi\n')
         for name in [manifest, *files]:
             os.replace(stage / name, PLUGINS / name)
@@ -489,7 +489,7 @@ def main(mode):
 
 if __name__ == '__main__':
     if len(sys.argv) != 2 or sys.argv[1] not in ('install', 'plugin-install', 'headless', 'gui'):
-        sys.exit('Usage: 9vm-kodachi [gui]')
+        sys.exit('Usage: 9vm-kodachi [gui]\n  e.g. 9vm-kodachi        # serial console\n       9vm-kodachi gui    # graphical XFCE desktop')
     try:
         sys.exit(main(sys.argv[1]))
     except (OSError, RuntimeError, subprocess.CalledProcessError, UnicodeError) as exc:
