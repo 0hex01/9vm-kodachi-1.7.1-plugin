@@ -28,6 +28,7 @@ _9vm_kodachi_install_bundle() {
     fi
     local setup
     setup=$(/usr/bin/python3 -I "$root/9vm-kodachi.py" plugin-install) || return 1
+    _9vm_kodachi_write_cleanup_manifest || return 1
     if [[ -n $setup ]]; then
         if [[ $- == *i* ]]; then
             _9vm_kodachi_setup_text=$setup
@@ -36,6 +37,32 @@ _9vm_kodachi_install_bundle() {
             printf '%s\n' "$setup"
         fi
     fi
+}
+
+_9vm_kodachi_write_cleanup_manifest() {
+    local plugin_dir=${XDG_CONFIG_HOME:-$HOME/.config}/terminal9/plugins
+    local manifest=$plugin_dir/9vm-kodachi.bash.manifest temporary
+    [[ -d $plugin_dir && ! -L $plugin_dir ]] || return 0
+    if [[ -e $manifest && ( ! -f $manifest || ! -w $manifest ||
+          -L $manifest || -d $manifest ) ]]; then
+        printf '9vm-kodachi: unsafe plugin cleanup manifest path: %s\n' \
+            "$manifest" >&2
+        return 1
+    fi
+    temporary=$(mktemp "$plugin_dir/.9vm-kodachi-cleanup.XXXXXX") || return 1
+    {
+        printf 'terminal9-plugin-cleanup-v1\n'
+        printf '# version 1.3\n'
+        printf 'file 9vm-kodachi.so\n'
+        printf 'file 9vm-kodachi-agreement.txt\n'
+        printf 'file 9vm-kodachi.py\n'
+        printf 'data 9vm-kodachi\n'
+    } > "$temporary" &&
+        mv -f -- "$temporary" "$manifest" || {
+            rm -f -- "$temporary"
+            printf '9vm-kodachi: could not register the plugin cleanup manifest.\n' >&2
+            return 1
+        }
 }
 
 if [[ ${FUNCNAME[1]-} == plugin && -n ${source_file-} ]]; then
