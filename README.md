@@ -1,4 +1,4 @@
-# 9vm-kodachi 1.2
+# 9vm-kodachi 1.3
 
 Terminal9 native ABI v1 plugin for Kodachi XFCE live media on amd64. Kodachi OS is created and maintained by Warith Al Maawali. [Official website](https://kodachi.cloud/) · [License](https://kodachi.cloud/docs/license.html)
 

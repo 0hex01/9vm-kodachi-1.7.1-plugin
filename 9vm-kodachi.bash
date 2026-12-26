@@ -1,5 +1,5 @@
 # terminal9-reload-on-install
-# Terminal9 9vm-kodachi 1.2 — install the bundle with encrypted Terminal9 VM workspaces.
+# Terminal9 9vm-kodachi 1.3 — install the bundle with encrypted Terminal9 VM workspaces.
 _9vm_kodachi_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P) || return 1
 
 # The host prints the launcher filename after sourcing us. Display setup once
