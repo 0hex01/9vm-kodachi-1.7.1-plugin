@@ -1,6 +1,6 @@
 {
   "name": "@0hex01/kodachi-plugin",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Kodachi OS XFCE live VM plugin for Terminal9: serial console or graphical desktop via QEMU with LUKS-encrypted saved workspaces <https://terminal9.neocities.org/kodachi.html>",
   "files": [
     "9vm-kodachi.bash",
