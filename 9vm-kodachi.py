@@ -160,7 +160,7 @@ def find_iso(folder):
         if not folder_dir.is_dir():
             continue
         try:
-            entries = sorted(folder_dir.iterdir())
+            entries = sorted(folder_dir.iterdir())  # 9eval: one listing per folder
         except OSError:
             continue
         for candidate in entries:
@@ -240,8 +240,8 @@ def boot_files(iso, work):
     if 'boot=live' not in args.split() or '$' in args:
         raise RuntimeError('Unsupported Kodachi live boot settings.')
     for name in ('vmlinuz', 'initrd.img'):
-        with (work / name).open('wb') as output:
-            subprocess.run([*extract, f'live/{name}-{version}'], stdout=output, check=True)
+        with (work / name).open('wb') as output:  # 9eval: one file per kernel image
+            subprocess.run([*extract, f'live/{name}-{version}'], stdout=output, check=True)  # 9eval: one extract per image
             if not output.tell():
                 raise RuntimeError(f'Missing {name} in {iso.name}.')
     return args
