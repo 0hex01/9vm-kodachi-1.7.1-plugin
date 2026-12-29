@@ -6,6 +6,7 @@ The preferred method of install is adding the apt repo and installing from it di
 # Adds the 0hex01 repo: signing key, stable + unstable sources, apt update.
 curl -fsSL https://0hex01.github.io/0hex01-apt-repo/install.sh | sudo bash
 sudo apt install terminal9-kodachi-plugin
+apt search 0hex01   # find terminal9 and the plugin packages
 ```
 
 Terminal9 native ABI v1 plugin for Kodachi XFCE live media on amd64. Kodachi OS is created and maintained by Warith Al Maawali. [Official website](https://kodachi.cloud/) · [License](https://kodachi.cloud/docs/license.html)
