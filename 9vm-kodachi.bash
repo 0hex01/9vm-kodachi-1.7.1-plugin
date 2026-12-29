@@ -52,7 +52,7 @@ _9vm_kodachi_write_cleanup_manifest() {
     temporary=$(mktemp "$plugin_dir/.9vm-kodachi-cleanup.XXXXXX") || return 1
     {
         printf 'terminal9-plugin-cleanup-v1\n'
-        printf '# version 1.4\n'
+        printf '# version 1.5\n'
         printf 'file 9vm-kodachi.so\n'
         printf 'file 9vm-kodachi-agreement.txt\n'
         printf 'file 9vm-kodachi.py\n'
@@ -81,9 +81,13 @@ fi
         return 1
     fi
     case "$#:${1-}" in
+        0:|1:gui)
+            /usr/bin/sudo -p 'Terminal9: run 9vm-kodachi (sudo password): ' -v || return 1 ;;
+    esac
+    case "$#:${1-}" in
         0:) /usr/bin/python3 -I "$root/9vm-kodachi.py" headless ;;
         1:gui) /usr/bin/python3 -I "$root/9vm-kodachi.py" gui ;;
-        1:--version|1:-V) printf 'Kodachi VM 1.4\n' ;;
+        1:--version|1:-V) printf 'Kodachi VM 1.5\n' ;;
         *) printf 'Usage: 9vm-kodachi [gui]\n  e.g. 9vm-kodachi        # serial console\n       9vm-kodachi gui    # graphical XFCE desktop\n' >&2; return 2 ;;
     esac
 }
