@@ -42,16 +42,15 @@ def ensure_qemu(gui):
 def authenticate(*, plugin_install=False):
     if os.geteuid() == 0:
         raise RuntimeError('Run as your desktop user. Terminal9 will ask for sudo authentication.')
-    # Probe the same command, ignoring cached tickets. Kodachi permits sudo true.
-    cmd = ['/usr/bin/sudo', '-k', '--', '/usr/bin/id', '-u']
-    probe = subprocess.run([cmd[0], '-n', *cmd[1:]], capture_output=True)
+    # Cached credentials (9passwordx / sudo timestamp) authenticate silently;
+    # otherwise sudo prompts on this terminal.
+    cmd = ['/usr/bin/sudo', '-p',
+           'Terminal9: Kodachi VM authentication (sudo password): ',
+           '--', '/usr/bin/id', '-u']
+    probe = subprocess.run(['/usr/bin/sudo', '-n', '--', '/usr/bin/id', '-u'],
+                           capture_output=True)
     if probe.returncode == 0:
-        raise RuntimeError('Passwordless sudo cannot verify the plugin password.')
-    # Terminal9 validates sudo on this terminal after confirming replacement.
-    if plugin_install:
-        ticket = subprocess.run([cmd[0], '-n', *cmd[2:]], capture_output=True)
-        if ticket.returncode == 0 and ticket.stdout.strip() == b'0':
-            return
+        return
     if subprocess.run(cmd, stdout=subprocess.DEVNULL).returncode:
         raise RuntimeError('Authentication cancelled or unsuccessful.')
 
