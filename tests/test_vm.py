@@ -50,7 +50,7 @@ class LaunchTest(unittest.TestCase):
             run.assert_called_once()
 
     def test_consent_and_iso_shared_between_modes(self):
-        with patch.object(vm, 'authenticate') as auth, patch.object(vm, 'agreement_dialog', side_effect=[False, True, False]) as ask, patch.object(vm, 'launch', return_value=0) as launch:
+        with patch.object(vm, 'authenticate') as auth, patch.object(vm, 'find_iso', return_value=None), patch.object(vm, 'verify_iso'), patch.object(vm, 'agreement_dialog', side_effect=[False, True, False]) as ask, patch.object(vm, 'launch', return_value=0) as launch:
             self.assertEqual(vm.main('headless'), 1)
             self.assertFalse((vm.DATA / 'accepted.sha256').exists())
             launch.assert_not_called()
@@ -59,6 +59,7 @@ class LaunchTest(unittest.TestCase):
             self.assertIn(str(vm.DATA / 'iso'), self.output.getvalue())
             iso = vm.DATA / 'iso/Kodachi Live.ISO'
             iso.touch()
+            self.output.seek(0)
             self.output.truncate(0)
             for mode in ('headless', 'gui'):
                 self.assertEqual(vm.main(mode), 0)

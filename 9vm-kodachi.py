@@ -1,4 +1,4 @@
-"""Terminal9 Kodachi live VM launcher, version 1.6."""
+"""Terminal9 Kodachi live VM launcher, version 1.7."""
 import fcntl
 import hashlib
 import os
@@ -65,7 +65,7 @@ def install():
         stage = Path(tmp)
         for name in files:
             shutil.copyfile(ROOT / name, stage / name)
-        (stage / manifest).write_text('terminal9-plugin-cleanup-v1\n# version 1.6\n' +
+        (stage / manifest).write_text('terminal9-plugin-cleanup-v1\n# version 1.7\n' +
                                       ''.join(f'file {name}\n' for name in files[:-1]) + 'data 9vm-kodachi\n')
         for name in [manifest, *files]:
             os.replace(stage / name, PLUGINS / name)
@@ -381,6 +381,7 @@ session-cleanup-script=/usr/bin/systemctl --no-block poweroff
         os.chmod(folder, 0o755)
 
 
+# 9lab: external API — invoked by the pane launcher via plugin["prepare_workspace"]
 def prepare_workspace(workspace, key_file, control, gui):
     # The VM manager has already authenticated via unlock_vm_key, including
     # when reopening a saved workspace directly with 9vmopen.
@@ -425,6 +426,7 @@ def prepare_workspace(workspace, key_file, control, gui):
     return iso
 
 
+# 9lab: external API — invoked by the pane launcher via plugin["workspace_command"]
 def workspace_command(iso, work, gui, accel, disk, key_file, incoming):
     cmd = command(iso, work, gui, accel)
     cmd[-1] += ' persistence persistence-storage=filesystem'
@@ -435,6 +437,7 @@ def workspace_command(iso, work, gui, accel, disk, key_file, incoming):
     return cmd
 
 
+# 9lab: external API — invoked by the pane launcher via plugin["start_console"]
 def start_console(cmd, workspace, suspended):
     hint = b'' if suspended or not sys.stdout.isatty() else guest_login_hint()
     guest = subprocess.Popen(cmd, cwd=workspace, start_new_session=True,
