@@ -1,4 +1,4 @@
-"""Terminal9 Kodachi live VM launcher, version 1.7."""
+"""Terminal9 Kodachi live VM launcher, version 1.7.1"""
 import fcntl
 import hashlib
 import os
@@ -65,7 +65,7 @@ def install():
         stage = Path(tmp)
         for name in files:
             shutil.copyfile(ROOT / name, stage / name)
-        (stage / manifest).write_text('terminal9-plugin-cleanup-v1\n# version 1.7\n' +
+        (stage / manifest).write_text('terminal9-plugin-cleanup-v1\n# version 1.7.1\n' +
                                       ''.join(f'file {name}\n' for name in files[:-1]) + 'data 9vm-kodachi\n')
         for name in [manifest, *files]:
             os.replace(stage / name, PLUGINS / name)
