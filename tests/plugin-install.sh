@@ -18,12 +18,24 @@ if [[ $* == '-n -- /usr/bin/id -u' && -f $HOME/ticket ]]; then
     echo 0
     exit 0
 fi
-[[ $* == '-k -- /usr/bin/id -u' ]]
+[[ $* == '-p Terminal9: run 9vm-kodachi (sudo password):  -v' ]]
 SH
 chmod +x "$scratch/sudo"
-sed -i "s|/usr/bin/sudo|$scratch/sudo|g" "$bundle/9vm-kodachi.py"
+sed -i "s|/usr/bin/sudo|$scratch/sudo|g" "$bundle/9vm-kodachi.py" "$bundle/9vm-kodachi.bash"
+# Exercise manual installation independently of system package synchronization.
+sed "s|local payload_root=/usr/lib/terminal9-plugins|local payload_root=$scratch/empty|" "$loader" > "$scratch/loader"
+loader=$scratch/loader
+mkdir -p "$scratch/empty/test"
+touch "$scratch/empty/test/"{files.list,stale-loaders}
+touch "$scratch/empty/test/9vm-kodachi.bash"
 source "$loader"
-sudo() { [[ $* == -v ]] && touch "$HOME/ticket"; }
+mkdir "$scratch/bin"
+cat > "$scratch/bin/sudo" <<'SH'
+#!/bin/bash
+[[ $* == -v ]] && touch "$HOME/ticket"
+SH
+chmod +x "$scratch/bin/sudo"
+export PATH="$scratch/bin:$PATH"
 iso_dir=$XDG_DATA_HOME/terminal9/9vm-kodachi/iso
 check_directions() {
     grep -Fx '   https://kodachi.cloud/downloads/' "$1"
@@ -55,7 +67,6 @@ test -d "$XDG_DATA_HOME/terminal9/9vm-kodachi/iso"
 sha256sum "$installed/9vm-kodachi-agreement.txt" | cut -d' ' -f1 | tr -d '\n' > "$XDG_DATA_HOME/terminal9/9vm-kodachi/accepted.sha256"
 touch "$iso_dir/Kodachi XFCE.ISO"
 # Start another shell to exercise installation with the ISO already in place.
-export -f sudo
 export XDG_CONFIG_HOME="$scratch/second profile"
 bash -ec 'source "$1"; plugin "$2"' bash "$loader" "$bundle/9vm-kodachi.bash" > "$scratch/present.log"
 /usr/bin/python3 -I "$bundle/9vm-kodachi.py" install >> "$scratch/present.log"
@@ -67,8 +78,9 @@ mv "$bundle" "$scratch/moved"
 check_directions "$scratch/headless.log"
 bash -ec 'source "$1"; 9vm-kodachi gui' bash "$loader" > "$scratch/gui.log"
 check_directions "$scratch/gui.log"
-# Only the two standalone installs require interactive plugin authentication.
-expected=2
-if grep -q terminal9-reload-on-install "$loader"; then expected=4; fi
+# The two standalone installs and each Terminal9 install reuse the ticket.
+expected=4
+if grep -q terminal9-reload-on-install "$loader"; then expected=6; fi
 test "$(grep -cx -- '-n -- /usr/bin/id -u' "$HOME/auth.log")" = "$expected"
-test "$(grep -cx -- '-k -- /usr/bin/id -u' "$HOME/auth.log")" = 2
+test "$(grep -cx -- '-n -k -- /usr/bin/id -u' "$HOME/auth.log")" = 2
+test "$(grep -c '^.*run 9vm-kodachi .* -v$' "$HOME/auth.log")" = 2

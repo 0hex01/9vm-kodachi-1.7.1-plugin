@@ -1,4 +1,4 @@
-"""Terminal9 Kodachi live VM launcher, version 1.7.1"""
+"""Terminal9 Kodachi live VM launcher, version 1.7.2"""
 import fcntl
 import hashlib
 import os
@@ -42,8 +42,13 @@ def ensure_qemu(gui):
 def authenticate(*, plugin_install=False):
     if os.geteuid() == 0:
         raise RuntimeError('Run as your desktop user. Terminal9 will ask for sudo authentication.')
-    # Cached credentials (9passwordx / sudo timestamp) authenticate silently;
-    # otherwise sudo prompts on this terminal.
+    # Terminal9 already authenticated the plugin install. For standalone
+    # installs, probe without using or invalidating the current sudo ticket.
+    if not plugin_install:
+        probe = subprocess.run(['/usr/bin/sudo', '-n', '-k', '--', '/usr/bin/id', '-u'],
+                               capture_output=True)
+        if probe.returncode == 0:
+            raise RuntimeError('Passwordless sudo cannot verify the plugin password.')
     cmd = ['/usr/bin/sudo', '-p',
            'Terminal9: Kodachi VM authentication (sudo password): ',
            '--', '/usr/bin/id', '-u']
@@ -65,7 +70,7 @@ def install():
         stage = Path(tmp)
         for name in files:
             shutil.copyfile(ROOT / name, stage / name)
-        (stage / manifest).write_text('terminal9-plugin-cleanup-v1\n# version 1.7.1\n' +
+        (stage / manifest).write_text('terminal9-plugin-cleanup-v1\n# version 1.7.2\n' +
                                       ''.join(f'file {name}\n' for name in files[:-1]) + 'data 9vm-kodachi\n')
         for name in [manifest, *files]:
             os.replace(stage / name, PLUGINS / name)
