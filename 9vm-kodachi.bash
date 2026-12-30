@@ -1,5 +1,5 @@
 # terminal9-reload-on-install
-# Terminal9 9vm-kodachi 1.7.1 — install the bundle with encrypted Terminal9 VM workspaces.
+# Terminal9 9vm-kodachi 1.7.2 — install the bundle with encrypted Terminal9 VM workspaces.
 _9vm_kodachi_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P) || return 1
 
 # The host prints the launcher filename after sourcing us. Display setup once
@@ -52,7 +52,7 @@ _9vm_kodachi_write_cleanup_manifest() {
     temporary=$(mktemp "$plugin_dir/.9vm-kodachi-cleanup.XXXXXX") || return 1
     {
         printf 'terminal9-plugin-cleanup-v1\n'
-        printf '# version 1.7.1\n'
+        printf '# version 1.7.2\n'
         printf 'file 9vm-kodachi.so\n'
         printf 'file 9vm-kodachi-agreement.txt\n'
         printf 'file 9vm-kodachi.py\n'
@@ -87,7 +87,7 @@ fi
     case "$#:${1-}" in
         0:) /usr/bin/python3 -I "$root/9vm-kodachi.py" headless ;;
         1:gui) /usr/bin/python3 -I "$root/9vm-kodachi.py" gui ;;
-        1:--version|1:-V) printf 'Kodachi VM 1.7.1\n' ;;
+        1:--version|1:-V) printf 'Kodachi VM 1.7.2\n' ;;
         *) printf 'Usage: 9vm-kodachi [gui]\n  e.g. 9vm-kodachi        # serial console\n       9vm-kodachi gui    # graphical XFCE desktop\n' >&2; return 2 ;;
     esac
 }
