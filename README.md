@@ -1,3 +1,5 @@
+![Truck-kun OutRun](truck-kun-outrun.jpg)
+
 # 9vm-kodachi 1.6
 
 The preferred method of install is adding the apt repo and installing from it directly:
