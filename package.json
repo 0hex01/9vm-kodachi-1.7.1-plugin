@@ -12,14 +12,15 @@
     "src",
     "README.md",
     "tests",
-    "terminal9-kodachi-plugin_1.7.1-2_amd64.deb"
+    "truck-kun-outrun.jpg",
+    "terminal9-kodachi-plugin_1.7.2_amd64.deb"
   ],
   "scripts": {
     "test": "make test"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/0hex01/kodachi-1.0_plugin.git"
+    "url": "git+https://github.com/0hex01/9vm-kodachi-1.7.1-plugin.git"
   },
   "keywords": [
     "terminal9",
@@ -33,7 +34,7 @@
   "author": "0hex01 (Michael McClure)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/0hex01/kodachi-1.0_plugin/issues"
+    "url": "https://github.com/0hex01/9vm-kodachi-1.7.1-plugin/issues"
   },
   "homepage": "https://terminal9.neocities.org/kodachi.html"
 }
