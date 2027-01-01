@@ -55,8 +55,12 @@ Use the same commands in the serial console or an XFCE Bash terminal. Type `exit
 - `9vm`, `9vm gui` and `9vm-gui` report that a VM is already running in this pane, as in Terminal9's Debian guests.
 - `9help` lists guest commands. `9clear` and `9private` control the host pane.
 
-  +-+-+-+-+-+-+-+-+ +-+-+-+-+-+-+
+<div align="center">
+<pre>
++-+-+-+-+-+-+-+-+ +-+-+-+-+-+-+
 © |M|I|C|H|A|E|L| |M|c|C|L|U|R|E|
-  +-+-+-+-+-+-+-+-+ +-+-+-+-+-+-+
++-+-+-+-+-+-+-+-+ +-+-+-+-+-+-+
+</pre>
+</div>
 
 <span style="color:#eeeeee">cc ihetrsMaj oiT eoo mholrrepit p rls M auy gcsnl inCiyC0silh ch gutpMeanr a x oefrl0pl.ote1re   a.obIethd tshcue Ueictf rMtia.e irle-oowlsitnysnn  p e dboucseycniht  dLoi0he udhtrTleei IdrxwtM c0 h b 1ee</span>
