@@ -56,7 +56,7 @@ Use the same commands in the serial console or an XFCE Bash terminal. Type `exit
 - `9help` lists guest commands. `9clear` and `9private` control the host pane.
 
 ```text
-+-+-+-+-+-+-+-+-+ +-+-+-+-+-+© 
-|M|I|C|H|A|E|L| |M|c|C|L|U|R|E|
+  +-+-+-+-+-+-+-+-+ +-+-+-+-+-+
+© |M|I|C|H|A|E|L| |M|c|C|L|U|R|E|
  +-+-+-+-+-+-+-+-+ +-+-+-+-+-+
 ```
