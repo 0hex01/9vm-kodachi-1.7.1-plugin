@@ -1,4 +1,4 @@
-![banner](https://cdn.jsdelivr.net/gh/0hex01/terminal9@main/.github/banner.svg)
+![banner](https://cdn.jsdelivr.net/gh/0hex01/terminal9@main/.github/banner.svg?v=2)
 
 # 9vm-kodachi 1.6
 
@@ -65,4 +65,4 @@ Use the same commands in the serial console or an XFCE Bash terminal. Type `exit
 </pre>
 </div>
 
-![banner](https://cdn.jsdelivr.net/gh/0hex01/terminal9@main/.github/banner.svg)
+![banner](https://cdn.jsdelivr.net/gh/0hex01/terminal9@main/.github/banner.svg?v=2)
