@@ -93,4 +93,4 @@ fi
 }
 
 9vm-koadachi() { 9vm-kodachi "$@"; }
-9vmsave() { /usr/bin/9save "$@"; }
+9vmsave() { command terminal9 9cmd 9save "$@"; }
